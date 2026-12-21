@@ -1,6 +1,3 @@
-import 'dart:io' show Platform;
-import 'package:flutter/foundation.dart';
-
 // ═══════════════════════════════════════════════════════════════════════════════
 // RAKT-CONNECT MOBILE API CONFIGURATION
 // Configurable Gateway endpoint supporting Emulator, Physical Device, and Production
@@ -24,24 +21,8 @@ class ApiConfig {
       return _envUrl;
     }
 
-    // Platform-aware defaults:
-    if (kIsWeb) {
-      return 'http://localhost:3001';
-    }
-
-    try {
-      if (Platform.isAndroid) {
-        // Android emulator maps 10.0.2.2 to host machine's localhost
-        return 'http://10.0.2.2:3001';
-      } else if (Platform.isIOS || Platform.isMacOS) {
-        // iOS simulator connects directly to localhost
-        return 'http://localhost:3001';
-      } else {
-        return 'http://localhost:3001';
-      }
-    } catch (_) {
-      return 'http://10.0.2.2:3001';
-    }
+    // Default to hosted Render API Gateway
+    return 'https://rakt-connect.onrender.com';
   }
 
   /// Sets custom API base URL for physical phone testing (e.g. http://192.168.1.50:3001)
