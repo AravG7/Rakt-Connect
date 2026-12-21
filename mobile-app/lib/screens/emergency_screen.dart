@@ -211,8 +211,12 @@ class _EmergencyScreenState extends State<EmergencyScreen>
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+      body: RefreshIndicator(
+        onRefresh: _loadLiveAlerts,
+        color: const Color(0xFFD90429),
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -267,6 +271,7 @@ class _EmergencyScreenState extends State<EmergencyScreen>
                 )),
           ],
         ),
+      ),
       ),
     );
   }

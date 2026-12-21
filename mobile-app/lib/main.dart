@@ -8,6 +8,9 @@ import 'screens/profile_screen.dart';
 import 'screens/rare_registry_screen.dart';
 import 'screens/disaster_mode_screen.dart';
 import 'screens/hcx_gateway_screen.dart';
+import 'screens/login_screen.dart';
+
+final ValueNotifier<ThemeMode> themeModeNotifier = ValueNotifier(ThemeMode.dark);
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // RAKT-CONNECT MOBILE APP v2.5
@@ -31,10 +34,28 @@ class RaktConnectApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Rakt-Connect',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeModeNotifier,
+      builder: (context, mode, _) => MaterialApp(
+        title: 'Rakt-Connect',
+        debugShowCheckedModeBanner: false,
+        themeMode: mode,
+        theme: ThemeData(
+          useMaterial3: true,
+          brightness: Brightness.light,
+          colorScheme: ColorScheme.light(
+            primary: const Color(0xFFD90429),
+            secondary: const Color(0xFFE63946),
+            surface: Colors.white,
+            error: const Color(0xFFEF4444),
+            onPrimary: Colors.white,
+            onSurface: const Color(0xFF0F172A),
+            outline: Colors.black.withValues(alpha: 0.08),
+          ),
+          scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+          fontFamily: 'Inter',
+        ),
+        darkTheme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
         colorScheme: ColorScheme.dark(
@@ -77,12 +98,13 @@ class RaktConnectApp extends StatelessWidget {
           unselectedLabelStyle: TextStyle(fontSize: 11),
         ),
       ),
-      home: const MainNavigation(),
+      home: const LoginScreen(),
       routes: {
         '/rare-registry': (context) => const RareRegistryScreen(),
         '/disaster-mode': (context) => const DisasterModeScreen(),
         '/hcx-gateway': (context) => const HCXGatewayScreen(),
       },
+    ),
     );
   }
 }

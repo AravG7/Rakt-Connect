@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../main.dart';
 import '../services/auth_service.dart';
 import '../services/api_config.dart';
 
@@ -549,6 +550,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             content: Text(
                                 'Erasure request submitted per DPDP Article 12.')),
                       );
+                    },
+                  ),
+                  SwitchListTile(
+                    secondary: const Icon(Icons.dark_mode_rounded,
+                        color: Color(0xFF8B5CF6)),
+                    title: const Text('Dark Mode',
+                        style: TextStyle(fontWeight: FontWeight.w600)),
+                    subtitle: const Text('Switch between Light and Dark theme',
+                        style: TextStyle(fontSize: 12)),
+                    value: themeModeNotifier.value == ThemeMode.dark,
+                    onChanged: (val) {
+                      setState(() {
+                        themeModeNotifier.value =
+                            val ? ThemeMode.dark : ThemeMode.light;
+                      });
                     },
                   ),
                   if (_auth.isAuthenticated)

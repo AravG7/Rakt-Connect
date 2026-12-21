@@ -17,17 +17,10 @@ void main() {
     // Verify that the app title 'Rakt-Connect' is present.
     expect(find.text('Rakt-Connect'), findsAtLeastNWidgets(1));
 
-    // Verify that the donor name 'Rajesh K.' is present.
-    expect(find.text('Rajesh K.'), findsOneWidget);
+    // Verify that the Sign In button is present on the login screen.
+    expect(find.text('Sign In'), findsOneWidget);
 
-    // Verify that the blood group 'O-' is present.
-    expect(find.text('O-'), findsOneWidget);
-
-    // Verify navigation bar labels
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Emergency'), findsOneWidget);
-    expect(find.text('Scan'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Profile'), findsOneWidget);
+    // Verify quick demo login button is present
+    expect(find.text('Demo Donor Quick Login'), findsOneWidget);
   });
 }
