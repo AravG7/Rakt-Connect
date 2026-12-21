@@ -9,9 +9,9 @@ allprojects {
 subprojects { project ->
     if (project.name != 'app') {
         project.ext.flutter = [
-            compileSdkVersion: 34,
+            compileSdkVersion: 36,
             minSdkVersion: 21,
-            targetSdkVersion: 34
+            targetSdkVersion: 36
         ]
     }
 }
@@ -22,6 +22,18 @@ subprojects {
 }
 subprojects {
     project.evaluationDependsOn(":app")
+}
+
+subprojects { project ->
+    if (project.name != 'app') {
+        project.afterEvaluate {
+            if (project.hasProperty("android")) {
+                project.android {
+                    compileSdk 36
+                }
+            }
+        }
+    }
 }
 
 tasks.register("clean", Delete) {

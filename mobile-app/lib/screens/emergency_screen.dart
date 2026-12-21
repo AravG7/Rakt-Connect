@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import '../services/broadcast_service.dart';
 import '../services/auth_service.dart';
 
@@ -112,6 +113,7 @@ class _EmergencyScreenState extends State<EmergencyScreen>
   }
 
   Future<void> _respondToAlert(String broadcastId, String responseType) async {
+    HapticFeedback.mediumImpact();
     setState(() => _isLoading = true);
     final auth = AuthService.instance;
     try {
@@ -220,8 +222,43 @@ class _EmergencyScreenState extends State<EmergencyScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (_isLoading)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 12),
+                child: LinearProgressIndicator(
+                  color: Color(0xFFD90429),
+                  minHeight: 3,
+                ),
+              ),
             // Active Alerts
-            ...alerts.map((alert) => _buildAlertCard(alert)),
+            if (alerts.isEmpty)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Center(
+                    child: Column(
+                      children: [
+                        Icon(Icons.check_circle_outline_rounded,
+                            size: 40,
+                            color: Colors.green.withValues(alpha: 0.8)),
+                        const SizedBox(height: 10),
+                        const Text(
+                          'No active emergency alerts',
+                          style: TextStyle(
+                              fontSize: 15, fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                          'Pull down to refresh from the live network.',
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              )
+            else
+              ...alerts.map((alert) => _buildAlertCard(alert)),
 
             const SizedBox(height: 24),
             Text('Your Response History',

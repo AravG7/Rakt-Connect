@@ -138,7 +138,10 @@ class _MainNavigationState extends State<MainNavigation> {
         ),
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
-          onTap: (index) => setState(() => _currentIndex = index),
+          onTap: (index) {
+            HapticFeedback.lightImpact();
+            setState(() => _currentIndex = index);
+          },
           items: const [
             BottomNavigationBarItem(
                 icon: Icon(Icons.dashboard_rounded), label: 'Home'),

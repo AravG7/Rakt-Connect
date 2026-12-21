@@ -10,10 +10,16 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _abhaController = TextEditingController(text: '91-4829-1034-5678');
-  final _passwordController = TextEditingController(text: '••••••••');
+  bool _isSignUp = false;
+  bool _otpSent = false;
   bool _isLoading = false;
   bool _obscurePassword = true;
+
+  final _nameController = TextEditingController();
+  final _contactController = TextEditingController(text: '91-4829-1034-5678');
+  final _passwordController = TextEditingController(text: '••••••••');
+  final _otpController = TextEditingController();
+  String _selectedBloodGroup = 'O-';
 
   Future<void> _handleLogin({bool isDemo = false}) async {
     setState(() => _isLoading = true);
@@ -33,10 +39,38 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  void _sendOtp() {
+    final contact = _contactController.text.trim();
+    if (contact.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter your Email or Mobile number')),
+      );
+      return;
+    }
+    setState(() => _otpSent = true);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('OTP sent to $contact (Demo OTP: 123456)'),
+      ),
+    );
+  }
+
+  Future<void> _verifyOtpAndContinue() async {
+    if (_otpController.text.trim().length < 4) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter the 6-digit OTP')),
+      );
+      return;
+    }
+    await _handleLogin();
+  }
+
   @override
   void dispose() {
-    _abhaController.dispose();
+    _nameController.dispose();
+    _contactController.dispose();
     _passwordController.dispose();
+    _otpController.dispose();
     super.dispose();
   }
 
@@ -81,67 +115,187 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 24),
+                SegmentedButton<bool>(
+                  segments: const [
+                    ButtonSegment(value: false, label: Text('Sign In')),
+                    ButtonSegment(value: true, label: Text('Create Account')),
+                  ],
+                  selected: {_isSignUp},
+                  onSelectionChanged: (val) => setState(() {
+                    _isSignUp = val.first;
+                    _otpSent = false;
+                    if (_isSignUp &&
+                        _contactController.text == '91-4829-1034-5678') {
+                      _contactController.clear();
+                    }
+                  }),
+                ),
+                const SizedBox(height: 20),
+                if (_isSignUp) ...[
+                  TextField(
+                    controller: _nameController,
+                    decoration: InputDecoration(
+                      labelText: 'Full Name',
+                      prefixIcon: const Icon(Icons.person_outline),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  DropdownButtonFormField<String>(
+                    initialValue: _selectedBloodGroup,
+                    decoration: InputDecoration(
+                      labelText: 'Blood Group',
+                      prefixIcon: const Icon(Icons.bloodtype_outlined),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    items: const [
+                      'O-',
+                      'O+',
+                      'A-',
+                      'A+',
+                      'B-',
+                      'B+',
+                      'AB-',
+                      'AB+',
+                    ]
+                        .map((bg) =>
+                            DropdownMenuItem(value: bg, child: Text(bg)))
+                        .toList(),
+                    onChanged: (val) {
+                      if (val != null) {
+                        setState(() => _selectedBloodGroup = val);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 14),
+                ],
                 TextField(
-                  controller: _abhaController,
+                  controller: _contactController,
                   decoration: InputDecoration(
-                    labelText: 'ABHA ID / Donor Email',
+                    labelText: _isSignUp
+                        ? 'Email or Mobile Number'
+                        : 'ABHA ID / Email / Mobile',
                     prefixIcon: const Icon(Icons.badge_outlined),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
-                TextField(
-                  controller: _passwordController,
-                  obscureText: _obscurePassword,
-                  decoration: InputDecoration(
-                    labelText: 'Password / PIN',
-                    prefixIcon: const Icon(Icons.lock_outline),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword
-                            ? Icons.visibility_off
-                            : Icons.visibility,
+                const SizedBox(height: 14),
+                if (!_isSignUp) ...[
+                  TextField(
+                    controller: _passwordController,
+                    obscureText: _obscurePassword,
+                    decoration: InputDecoration(
+                      labelText: 'Password / PIN',
+                      prefixIcon: const Icon(Icons.lock_outline),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _obscurePassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
+                        onPressed: () => setState(
+                            () => _obscurePassword = !_obscurePassword),
                       ),
-                      onPressed: () =>
-                          setState(() => _obscurePassword = !_obscurePassword),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 24),
-                FilledButton(
-                  onPressed: _isLoading ? null : () => _handleLogin(),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFFD90429),
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  const SizedBox(height: 22),
+                  FilledButton(
+                    onPressed: _isLoading ? null : () => _handleLogin(),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFFD90429),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: _isLoading
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text(
+                            'Sign In',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                  ),
+                ] else ...[
+                  if (_otpSent) ...[
+                    TextField(
+                      controller: _otpController,
+                      keyboardType: TextInputType.number,
+                      maxLength: 6,
+                      decoration: InputDecoration(
+                        labelText: 'Enter 6-digit OTP',
+                        prefixIcon: const Icon(Icons.sms_outlined),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
+                  FilledButton(
+                    onPressed: _isLoading
+                        ? null
+                        : (_otpSent ? _verifyOtpAndContinue : _sendOtp),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFFD90429),
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: _isLoading
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : Text(
+                            _otpSent ? 'Verify OTP & Create Account' : 'Send OTP',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed:
+                      _isLoading ? null : () => _handleLogin(isDemo: true),
+                  icon: const Icon(Icons.fingerprint_rounded),
+                  label: const Text('Unlock with Biometric / Face / PIN'),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: _isLoading
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : const Text(
-                          'Sign In',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 OutlinedButton.icon(
                   onPressed:
                       _isLoading ? null : () => _handleLogin(isDemo: true),

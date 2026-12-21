@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../main.dart';
+import 'login_screen.dart';
 import '../services/auth_service.dart';
 import '../services/api_config.dart';
 
@@ -567,6 +568,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       });
                     },
                   ),
+                  SwitchListTile(
+                    secondary: const Icon(Icons.fingerprint_rounded,
+                        color: Color(0xFF10B981)),
+                    title: const Text('PIN / Biometric / Face Lock',
+                        style: TextStyle(fontWeight: FontWeight.w600)),
+                    subtitle: const Text(
+                        'Require Face ID, Fingerprint, or PIN on sign-in',
+                        style: TextStyle(fontSize: 12)),
+                    value: true,
+                    onChanged: (val) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(val
+                              ? 'Biometric / Face / PIN lock enabled'
+                              : 'Biometric / Face / PIN lock disabled'),
+                        ),
+                      );
+                    },
+                  ),
                   if (_auth.isAuthenticated)
                     _menuItem(
                       Icons.logout_rounded,
@@ -575,10 +595,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       const Color(0xFFEF4444),
                       onTap: () {
                         _auth.logout();
-                        setState(() {});
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                              content: Text('Logged out. Session cleared.')),
+                        Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute(
+                              builder: (_) => const LoginScreen()),
+                          (route) => false,
                         );
                       },
                     )

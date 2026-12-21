@@ -18,7 +18,7 @@ void main() {
     expect(find.text('Rakt-Connect'), findsAtLeastNWidgets(1));
 
     // Verify that the Sign In button is present on the login screen.
-    expect(find.text('Sign In'), findsOneWidget);
+    expect(find.text('Sign In'), findsAtLeastNWidgets(1));
 
     // Verify quick demo login button is present
     expect(find.text('Demo Donor Quick Login'), findsOneWidget);

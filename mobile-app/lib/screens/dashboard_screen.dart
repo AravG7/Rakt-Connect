@@ -61,6 +61,31 @@ class _DashboardScreenState extends State<DashboardScreen>
           ],
         ),
         actions: [
+          Container(
+            margin: const EdgeInsets.symmetric(vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: const Color(0xFF10B981).withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                  color: const Color(0xFF10B981).withValues(alpha: 0.45)),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.circle, size: 8, color: Color(0xFF10B981)),
+                SizedBox(width: 6),
+                Text(
+                  'Live: Render',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF6EE7B7),
+                  ),
+                ),
+              ],
+            ),
+          ),
           IconButton(
             icon: AnimatedBuilder(
               animation: _pulseController,
