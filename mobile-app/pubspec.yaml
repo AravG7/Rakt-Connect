@@ -1,10 +1,10 @@
 name: rakt_connect_mobile
 description: A new Flutter project for Rakt-Connect Donors & Patients.
-publish_to: 'none'
+publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
@@ -16,6 +16,7 @@ dependencies:
   mobile_scanner: ^7.2.0
   http: ^1.6.0
 
+  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

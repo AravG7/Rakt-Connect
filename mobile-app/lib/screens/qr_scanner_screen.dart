@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:http/http.dart' as http;
 import '../services/api_config.dart';
@@ -45,7 +45,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
   }
 
   void _onDetect(BarcodeCapture capture) {
-    if (_verificationState == VerificationState.verifying || _verificationState != VerificationState.idle) {
+    if (_verificationState == VerificationState.verifying ||
+        _verificationState != VerificationState.idle) {
       return;
     }
 
@@ -92,8 +93,9 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
 
     try {
       final url = Uri.parse('${ApiConfig.baseUrl}/unit/$unitId/verify');
-      final res = await http.get(url, headers: {'Content-Type': 'application/json'})
-          .timeout(const Duration(seconds: 4));
+      final res = await http.get(url, headers: {
+        'Content-Type': 'application/json'
+      }).timeout(const Duration(seconds: 4));
 
       final data = jsonDecode(res.body);
 
@@ -122,7 +124,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
             'lastTemp': unitData['storageTemp'] ?? '4.1°C',
             'tempCompliant': unitData['tempCompliant'] != false,
             'hospitalHfr': unitData['hospitalHfr'] ?? 'HFR-KA-0421',
-            'qrHash': unitData['qrHash'] ?? '0x7a2f8c91d3e4b50a1f6c8d2e9b3a7f4c',
+            'qrHash':
+                unitData['qrHash'] ?? '0x7a2f8c91d3e4b50a1f6c8d2e9b3a7f4c',
             'rejectionReason': unitData['rejectionReason'],
           };
 
@@ -136,7 +139,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
               if (ev.toString().contains('COLLECT')) {
                 color = const Color(0xFFD90429);
                 icon = Icons.bloodtype_rounded;
-              } else if (ev.toString().contains('LAB') || ev.toString().contains('SEAL')) {
+              } else if (ev.toString().contains('LAB') ||
+                  ev.toString().contains('SEAL')) {
                 color = const Color(0xFF3B82F6);
                 icon = Icons.science_rounded;
               } else if (ev.toString().contains('STORE')) {
@@ -148,7 +152,9 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
               }
               return {
                 'state': ev.toString(),
-                'time': entry['timestamp'] != null ? entry['timestamp'].toString().substring(11, 16) : '10:00',
+                'time': entry['timestamp'] != null
+                    ? entry['timestamp'].toString().substring(11, 16)
+                    : '10:00',
                 'actor': entry['actor'] ?? 'Clinical Officer',
                 'icon': icon,
                 'color': color,
@@ -169,7 +175,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
       } else if (res.statusCode == 404) {
         setState(() {
           _verificationState = VerificationState.unknown;
-          _statusMessage = data['message'] ?? 'Unit not found on blockchain ledger. Potential counterfeit or unrecorded unit.';
+          _statusMessage = data['message'] ??
+              'Unit not found on blockchain ledger. Potential counterfeit or unrecorded unit.';
           _scannedUnit = {'id': unitId};
         });
       } else {
@@ -185,7 +192,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
     if (unitId == 'UNIT-R1M8') {
       setState(() {
         _verificationState = VerificationState.invalid;
-        _statusMessage = 'CRITICAL: Cold chain temperature breach detected (12.4°C). Unit marked SPOILED.';
+        _statusMessage =
+            'CRITICAL: Cold chain temperature breach detected (12.4°C). Unit marked SPOILED.';
         _scannedUnit = {
           'id': 'UNIT-R1M8',
           'bloodGroup': 'AB-',
@@ -209,7 +217,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
     } else if (unitId.startsWith('UNKNOWN') || unitId == 'FAKE-123') {
       setState(() {
         _verificationState = VerificationState.unknown;
-        _statusMessage = 'Unit not registered on Hyperledger Fabric ledger. Counterfeit alert.';
+        _statusMessage =
+            'Unit not registered on Hyperledger Fabric ledger. Counterfeit alert.';
         _scannedUnit = {'id': unitId};
       });
     } else {
@@ -241,9 +250,27 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
 
   List<Map<String, dynamic>> _defaultCustodyChain() {
     return [
-      {'state': 'COLLECTED', 'time': 'Apr 10, 09:14', 'actor': 'Tech. Ravi K.', 'icon': Icons.bloodtype_rounded, 'color': const Color(0xFFD90429)},
-      {'state': 'APPROVED', 'time': 'Apr 10, 14:30', 'actor': 'ValidationContract', 'icon': Icons.science_rounded, 'color': const Color(0xFF10B981)},
-      {'state': 'STORED', 'time': 'Apr 10, 15:00', 'actor': 'Cold Storage A-2 (4.1°C)', 'icon': Icons.ac_unit_rounded, 'color': const Color(0xFF3B82F6)},
+      {
+        'state': 'COLLECTED',
+        'time': 'Apr 10, 09:14',
+        'actor': 'Tech. Ravi K.',
+        'icon': Icons.bloodtype_rounded,
+        'color': const Color(0xFFD90429)
+      },
+      {
+        'state': 'APPROVED',
+        'time': 'Apr 10, 14:30',
+        'actor': 'ValidationContract',
+        'icon': Icons.science_rounded,
+        'color': const Color(0xFF10B981)
+      },
+      {
+        'state': 'STORED',
+        'time': 'Apr 10, 15:00',
+        'actor': 'Cold Storage A-2 (4.1°C)',
+        'icon': Icons.ac_unit_rounded,
+        'color': const Color(0xFF3B82F6)
+      },
     ];
   }
 
@@ -267,7 +294,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Enter blood unit ID or choose sample for bedside testing:'),
+            const Text(
+                'Enter blood unit ID or choose sample for bedside testing:'),
             const SizedBox(height: 12),
             TextField(
               controller: controller,
@@ -328,12 +356,17 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           if (isResultShowing)
             TextButton.icon(
               onPressed: _resetScan,
-              icon: const Icon(Icons.qr_code_scanner_rounded, size: 18, color: Color(0xFFD90429)),
-              label: const Text('New Scan', style: TextStyle(color: Color(0xFFD90429), fontWeight: FontWeight.w700)),
+              icon: const Icon(Icons.qr_code_scanner_rounded,
+                  size: 18, color: Color(0xFFD90429)),
+              label: const Text('New Scan',
+                  style: TextStyle(
+                      color: Color(0xFFD90429), fontWeight: FontWeight.w700)),
             )
           else ...[
             IconButton(
-              icon: Icon(_isTorchOn ? Icons.flash_on_rounded : Icons.flash_off_rounded),
+              icon: Icon(_isTorchOn
+                  ? Icons.flash_on_rounded
+                  : Icons.flash_off_rounded),
               onPressed: () {
                 _scannerController.toggleTorch();
                 setState(() => _isTorchOn = !_isTorchOn);
@@ -380,13 +413,17 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                   height: 220,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFD90429).withValues(alpha: 0.6), width: 2),
+                    border: Border.all(
+                        color: const Color(0xFFD90429).withValues(alpha: 0.6),
+                        width: 2),
                   ),
                 ),
                 Positioned(top: 0, left: 0, child: _cornerDecor(true, true)),
                 Positioned(top: 0, right: 0, child: _cornerDecor(true, false)),
-                Positioned(bottom: 0, left: 0, child: _cornerDecor(false, true)),
-                Positioned(bottom: 0, right: 0, child: _cornerDecor(false, false)),
+                Positioned(
+                    bottom: 0, left: 0, child: _cornerDecor(false, true)),
+                Positioned(
+                    bottom: 0, right: 0, child: _cornerDecor(false, false)),
 
                 if (_verificationState == VerificationState.verifying)
                   Container(
@@ -395,12 +432,16 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const CircularProgressIndicator(color: Color(0xFFD90429)),
+                        const CircularProgressIndicator(
+                            color: Color(0xFFD90429)),
                         const SizedBox(height: 16),
                         Text(
                           'Verifying unit $_searchedId on Hyperledger Fabric...',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.9)),
+                          style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white.withValues(alpha: 0.9)),
                         ),
                       ],
                     ),
@@ -421,21 +462,28 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
-                    onPressed: _verificationState == VerificationState.verifying ? null : _showManualInputDialog,
+                    onPressed: _verificationState == VerificationState.verifying
+                        ? null
+                        : _showManualInputDialog,
                     icon: const Icon(Icons.edit_note_rounded),
-                    label: const Text('Enter Unit ID / Test Demo Scan', style: TextStyle(fontWeight: FontWeight.w700)),
+                    label: const Text('Enter Unit ID / Test Demo Scan',
+                        style: TextStyle(fontWeight: FontWeight.w700)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFD90429),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
                     ),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   'Camera scanner active • Point at unit barcode or enter ID for blockchain provenance audit',
-                  style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.4), height: 1.4),
+                  style: TextStyle(
+                      fontSize: 11,
+                      color: Colors.white.withValues(alpha: 0.4),
+                      height: 1.4),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -479,7 +527,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                   const Color(0xFF10B981).withValues(alpha: 0.12),
                   const Color(0xFF10B981).withValues(alpha: 0.02)
                 ]),
-                border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
+                border: Border.all(
+                    color: const Color(0xFF10B981).withValues(alpha: 0.3)),
               ),
               padding: const EdgeInsets.all(20),
               child: Row(
@@ -491,7 +540,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                       color: const Color(0xFF10B981).withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(Icons.verified_rounded, color: Color(0xFF10B981), size: 28),
+                    child: const Icon(Icons.verified_rounded,
+                        color: Color(0xFF10B981), size: 28),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -499,10 +549,17 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text('✅ BLOCKCHAIN VERIFIED',
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF10B981))),
+                            style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                                color: Color(0xFF10B981))),
                         const SizedBox(height: 2),
-                        Text(_statusMessage.isNotEmpty ? _statusMessage : 'All checks passed — safe for transfusion',
-                            style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8))),
+                        Text(
+                            _statusMessage.isNotEmpty
+                                ? _statusMessage
+                                : 'All checks passed — safe for transfusion',
+                            style: const TextStyle(
+                                fontSize: 12, color: Color(0xFF94A3B8))),
                       ],
                     ),
                   ),
@@ -520,7 +577,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
   }
 
   Widget _buildInvalidResultView() {
-    final unit = _scannedUnit ?? {'id': _searchedId, 'bloodGroup': 'AB-', 'state': 'INVALID'};
+    final unit = _scannedUnit ??
+        {'id': _searchedId, 'bloodGroup': 'AB-', 'state': 'INVALID'};
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -534,7 +592,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                   const Color(0xFFEF4444).withValues(alpha: 0.15),
                   const Color(0xFFEF4444).withValues(alpha: 0.03)
                 ]),
-                border: Border.all(color: const Color(0xFFEF4444).withValues(alpha: 0.4)),
+                border: Border.all(
+                    color: const Color(0xFFEF4444).withValues(alpha: 0.4)),
               ),
               padding: const EdgeInsets.all(20),
               child: Row(
@@ -546,7 +605,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                       color: const Color(0xFFEF4444).withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(Icons.dangerous_rounded, color: Color(0xFFEF4444), size: 30),
+                    child: const Icon(Icons.dangerous_rounded,
+                        color: Color(0xFFEF4444), size: 30),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -554,10 +614,17 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text('⛔ REJECTED / UNSAFE UNIT',
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFFEF4444))),
+                            style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                                color: Color(0xFFEF4444))),
                         const SizedBox(height: 4),
-                        Text(_statusMessage.isNotEmpty ? _statusMessage : 'Unit failed safety verification! DO NOT TRANSFUSE.',
-                            style: const TextStyle(fontSize: 12, color: Color(0xFFFCA5A5))),
+                        Text(
+                            _statusMessage.isNotEmpty
+                                ? _statusMessage
+                                : 'Unit failed safety verification! DO NOT TRANSFUSE.',
+                            style: const TextStyle(
+                                fontSize: 12, color: Color(0xFFFCA5A5))),
                       ],
                     ),
                   ),
@@ -586,12 +653,16 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
               color: const Color(0xFFF59E0B).withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.warning_amber_rounded, size: 64, color: Color(0xFFF59E0B)),
+            child: const Icon(Icons.warning_amber_rounded,
+                size: 64, color: Color(0xFFF59E0B)),
           ),
           const SizedBox(height: 20),
           const Text(
             '⚠️ UNKNOWN / COUNTERFEIT UNIT',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFFF59E0B)),
+            style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w900,
+                color: Color(0xFFF59E0B)),
           ),
           const SizedBox(height: 8),
           Text(
@@ -599,7 +670,10 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                 ? _statusMessage
                 : "Unit '$_searchedId' was not found in the Hyperledger Fabric ledger.",
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.6), height: 1.4),
+            style: TextStyle(
+                fontSize: 13,
+                color: Colors.white.withValues(alpha: 0.6),
+                height: 1.4),
           ),
           const SizedBox(height: 24),
           ElevatedButton.icon(
@@ -617,7 +691,8 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
     );
   }
 
-  Widget _buildUnitDetailsCard(Map<String, dynamic> unit, {required bool isSafe}) {
+  Widget _buildUnitDetailsCard(Map<String, dynamic> unit,
+      {required bool isSafe}) {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -629,14 +704,21 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                   width: 56,
                   height: 56,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: isSafe
-                        ? [const Color(0xFFD90429), const Color(0xFF780000)]
-                        : [const Color(0xFFEF4444), const Color(0xFF991B1B)]),
+                    gradient: LinearGradient(
+                        colors: isSafe
+                            ? [const Color(0xFFD90429), const Color(0xFF780000)]
+                            : [
+                                const Color(0xFFEF4444),
+                                const Color(0xFF991B1B)
+                              ]),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Center(
                     child: Text(unit['bloodGroup'] ?? 'O-',
-                        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Colors.white)),
+                        style: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white)),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -644,16 +726,25 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(unit['id'] ?? 'UNIT', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-                      Text('${unit['component'] ?? 'Packed RBC'} • ${unit['volume'] ?? '350ml'}',
-                          style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.5))),
+                      Text(unit['id'] ?? 'UNIT',
+                          style: const TextStyle(
+                              fontSize: 20, fontWeight: FontWeight.w800)),
+                      Text(
+                          '${unit['component'] ?? 'Packed RBC'} • ${unit['volume'] ?? '350ml'}',
+                          style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.white.withValues(alpha: 0.5))),
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: (isSafe ? const Color(0xFF10B981) : const Color(0xFFEF4444)).withValues(alpha: 0.15),
+                    color: (isSafe
+                            ? const Color(0xFF10B981)
+                            : const Color(0xFFEF4444))
+                        .withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
@@ -661,7 +752,9 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                     style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: isSafe ? const Color(0xFF10B981) : const Color(0xFFEF4444)),
+                        color: isSafe
+                            ? const Color(0xFF10B981)
+                            : const Color(0xFFEF4444)),
                   ),
                 ),
               ],
@@ -670,9 +763,15 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
             if (unit['rejectionReason'] != null)
               _infoRow('Rejection Reason', unit['rejectionReason'].toString()),
             _infoRow('Collected', unit['collectedAt'] ?? '2026-04-10'),
-            _infoRow('Expiry', '${unit['expiryDate'] ?? '2026-05-10'} (${unit['daysToExpiry'] ?? 28}d left)'),
-            _infoRow('Lab Results', unit['labSafe'] == true ? '✅ NEGATIVE (Screening Cleared)' : '⚠️ FAILED / UNSAFE'),
-            _infoRow('Storage Temp', '${unit['lastTemp'] ?? '4.1°C'} ${unit['tempCompliant'] == true ? "✅ (Compliant)" : "⛔ BREACH"}'),
+            _infoRow('Expiry',
+                '${unit['expiryDate'] ?? '2026-05-10'} (${unit['daysToExpiry'] ?? 28}d left)'),
+            _infoRow(
+                'Lab Results',
+                unit['labSafe'] == true
+                    ? '✅ NEGATIVE (Screening Cleared)'
+                    : '⚠️ FAILED / UNSAFE'),
+            _infoRow('Storage Temp',
+                '${unit['lastTemp'] ?? '4.1°C'} ${unit['tempCompliant'] == true ? "✅ (Compliant)" : "⛔ BREACH"}'),
             _infoRow('Facility', unit['hospitalHfr'] ?? 'HFR-KA-0421'),
             _infoRow('Provenance Hash', unit['qrHash'] ?? '0x7a2f...c891'),
           ],
@@ -690,16 +789,22 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           children: [
             Row(
               children: [
-                const Text('Chain of Custody (Immutable Fabric Ledger)', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                const Text('Chain of Custody (Immutable Fabric Ledger)',
+                    style:
+                        TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                 const Spacer(),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: const Color(0xFFD90429).withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text('${_custodyChain.length} steps',
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFFD90429))),
+                      style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFD90429))),
                 ),
               ],
             ),
@@ -721,12 +826,19 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                             width: 28,
                             height: 28,
                             decoration: BoxDecoration(
-                              color: (step['color'] as Color).withValues(alpha: 0.15),
+                              color: (step['color'] as Color)
+                                  .withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: Icon(step['icon'] as IconData, size: 16, color: step['color'] as Color),
+                            child: Icon(step['icon'] as IconData,
+                                size: 16, color: step['color'] as Color),
                           ),
-                          if (!isLast) Expanded(child: Container(width: 2, color: Colors.white.withValues(alpha: 0.08))),
+                          if (!isLast)
+                            Expanded(
+                                child: Container(
+                                    width: 2,
+                                    color:
+                                        Colors.white.withValues(alpha: 0.08))),
                         ],
                       ),
                     ),
@@ -738,9 +850,15 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(step['state'].toString(),
-                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: step['color'] as Color)),
+                                style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    color: step['color'] as Color)),
                             Text('${step['time']} • ${step['actor']}',
-                                style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.4))),
+                                style: TextStyle(
+                                    fontSize: 11,
+                                    color:
+                                        Colors.white.withValues(alpha: 0.4))),
                           ],
                         ),
                       ),
@@ -763,10 +881,18 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
         children: [
           SizedBox(
             width: 110,
-            child: Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.4))),
+            child: Text(label,
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white.withValues(alpha: 0.4))),
           ),
           Expanded(
-            child: Text(value, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, fontFamily: 'monospace')),
+            child: Text(value,
+                style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: 'monospace')),
           ),
         ],
       ),

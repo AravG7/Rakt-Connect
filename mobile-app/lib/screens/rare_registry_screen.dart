@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// ═══════════════════════════════════════════════════════════════════════════════
 /// RAKT-CONNECT MOBILE — RARE REGISTRY SCREEN
@@ -80,11 +80,13 @@ class _RareRegistryScreenState extends State<RareRegistryScreen>
             borderRadius: BorderRadius.circular(20),
             gradient: LinearGradient(
               colors: [
-                const Color(0xFF6D28D9).withValues(alpha: 0.3 + _pulseController.value * 0.1),
+                const Color(0xFF6D28D9)
+                    .withValues(alpha: 0.3 + _pulseController.value * 0.1),
                 const Color(0xFF4C1D95).withValues(alpha: 0.2),
               ],
             ),
-            border: Border.all(color: const Color(0xFF7C3AED).withValues(alpha: 0.4)),
+            border: Border.all(
+                color: const Color(0xFF7C3AED).withValues(alpha: 0.4)),
           ),
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -172,7 +174,8 @@ class _RareRegistryScreenState extends State<RareRegistryScreen>
             const Color(0xFFDC2626).withValues(alpha: 0.05),
           ],
         ),
-        border: Border.all(color: const Color(0xFFDC2626).withValues(alpha: 0.3)),
+        border:
+            Border.all(color: const Color(0xFFDC2626).withValues(alpha: 0.3)),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -245,7 +248,8 @@ class _RareRegistryScreenState extends State<RareRegistryScreen>
                 onPressed: () {},
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: Color(0xFF4B5563)),
-                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
                 ),
@@ -279,7 +283,8 @@ class _RareRegistryScreenState extends State<RareRegistryScreen>
           const Text('FHIR R4: Observation.component',
               style: TextStyle(fontSize: 11, color: Color(0xFF6B7280))),
           const SizedBox(height: 14),
-          _phenotypeRow('Base Group', 'O- (hh Bombay)', const Color(0xFFEF4444)),
+          _phenotypeRow(
+              'Base Group', 'O- (hh Bombay)', const Color(0xFFEF4444)),
           _phenotypeRow('Kell', 'K- (Negative)', const Color(0xFF3B82F6)),
           _phenotypeRow('Duffy', 'Fy(a-b-) — Null', const Color(0xFFF59E0B)),
           _phenotypeRow('Kidd', 'Jk(a+b-)', const Color(0xFF10B981)),
@@ -292,11 +297,31 @@ class _RareRegistryScreenState extends State<RareRegistryScreen>
 
   Widget _buildHealthBenefits() {
     final benefits = [
-      {'icon': '🏥', 'title': 'Annual Health Screening', 'desc': 'Comprehensive checkup at NABH hospitals'},
-      {'icon': '⚕️', 'title': 'Priority OPD Access', 'desc': 'Skip queues at all partnered hospitals'},
-      {'icon': '✈️', 'title': 'Air-Medical Transport', 'desc': 'Emergency air-courier coverage included'},
-      {'icon': '🛡️', 'title': '₹5L Life Insurance', 'desc': 'Government-backed life coverage'},
-      {'icon': '📞', 'title': 'NBTC Direct Hotline', 'desc': 'Priority access to national coordinator'},
+      {
+        'icon': '🏥',
+        'title': 'Annual Health Screening',
+        'desc': 'Comprehensive checkup at NABH hospitals'
+      },
+      {
+        'icon': '⚕️',
+        'title': 'Priority OPD Access',
+        'desc': 'Skip queues at all partnered hospitals'
+      },
+      {
+        'icon': '✈️',
+        'title': 'Air-Medical Transport',
+        'desc': 'Emergency air-courier coverage included'
+      },
+      {
+        'icon': '🛡️',
+        'title': '₹5L Life Insurance',
+        'desc': 'Government-backed life coverage'
+      },
+      {
+        'icon': '📞',
+        'title': 'NBTC Direct Hotline',
+        'desc': 'Priority access to national coordinator'
+      },
     ];
 
     return Container(
@@ -357,8 +382,18 @@ class _RareRegistryScreenState extends State<RareRegistryScreen>
 
   Widget _buildSearchHistory() {
     final searches = [
-      {'hospital': 'CMC Vellore', 'status': 'FULFILLED', 'time': '3 months ago', 'tokens': '+900'},
-      {'hospital': 'AIIMS Delhi', 'status': 'EXPIRED', 'time': '6 months ago', 'tokens': '-'},
+      {
+        'hospital': 'CMC Vellore',
+        'status': 'FULFILLED',
+        'time': '3 months ago',
+        'tokens': '+900'
+      },
+      {
+        'hospital': 'AIIMS Delhi',
+        'status': 'EXPIRED',
+        'time': '6 months ago',
+        'tokens': '-'
+      },
     ];
 
     return Container(
@@ -387,7 +422,9 @@ class _RareRegistryScreenState extends State<RareRegistryScreen>
                 child: Row(
                   children: [
                     Icon(
-                      s['status'] == 'FULFILLED' ? Icons.check_circle : Icons.cancel,
+                      s['status'] == 'FULFILLED'
+                          ? Icons.check_circle
+                          : Icons.cancel,
                       color: s['status'] == 'FULFILLED'
                           ? const Color(0xFF10B981)
                           : const Color(0xFF6B7280),

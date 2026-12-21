@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/broadcast_service.dart';
 import '../services/auth_service.dart';
 
@@ -9,7 +9,8 @@ class EmergencyScreen extends StatefulWidget {
   State<EmergencyScreen> createState() => _EmergencyScreenState();
 }
 
-class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProviderStateMixin {
+class _EmergencyScreenState extends State<EmergencyScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animController;
   bool hasActiveAlert = true;
   bool _isLoading = false;
@@ -44,15 +45,35 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
   ];
 
   final List<Map<String, dynamic>> pastResponses = [
-    {'date': 'Apr 10', 'hospital': 'Fortis Escorts', 'group': 'O-', 'status': 'Donated', 'tokens': 900},
-    {'date': 'Feb 28', 'hospital': 'AIIMS', 'group': 'O-', 'status': 'Donated', 'tokens': 900},
-    {'date': 'Dec 15', 'hospital': 'Apollo HSR', 'group': 'O-', 'status': 'Declined', 'tokens': 0},
+    {
+      'date': 'Apr 10',
+      'hospital': 'Fortis Escorts',
+      'group': 'O-',
+      'status': 'Donated',
+      'tokens': 900
+    },
+    {
+      'date': 'Feb 28',
+      'hospital': 'AIIMS',
+      'group': 'O-',
+      'status': 'Donated',
+      'tokens': 900
+    },
+    {
+      'date': 'Dec 15',
+      'hospital': 'Apollo HSR',
+      'group': 'O-',
+      'status': 'Declined',
+      'tokens': 0
+    },
   ];
 
   @override
   void initState() {
     super.initState();
-    _animController = AnimationController(vsync: this, duration: const Duration(seconds: 2))..repeat(reverse: true);
+    _animController =
+        AnimationController(vsync: this, duration: const Duration(seconds: 2))
+          ..repeat(reverse: true);
     _loadLiveAlerts();
   }
 
@@ -104,7 +125,8 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Response sent successfully: ${res['message'] ?? 'Thank you for responding!'}'),
+          content: Text(
+              'Response sent successfully: ${res['message'] ?? 'Thank you for responding!'}'),
           backgroundColor: Colors.green,
         ),
       );
@@ -113,8 +135,10 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
       if (responseType == 'ACCEPT') {
         pastResponses.insert(0, {
           'date': 'Today',
-          'hospital': alerts.firstWhere((a) => a['id'] == broadcastId, orElse: () => {'hospital': 'Emergency Center'})['hospital'],
-          'group': alerts.firstWhere((a) => a['id'] == broadcastId, orElse: () => {'bloodGroup': 'O-'})['bloodGroup'],
+          'hospital': alerts.firstWhere((a) => a['id'] == broadcastId,
+              orElse: () => {'hospital': 'Emergency Center'})['hospital'],
+          'group': alerts.firstWhere((a) => a['id'] == broadcastId,
+              orElse: () => {'bloodGroup': 'O-'})['bloodGroup'],
           'status': 'Accepted',
           'tokens': 900
         });
@@ -152,22 +176,35 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
               margin: const EdgeInsets.only(right: 12),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: Color.lerp(const Color(0xFFEF4444).withValues(alpha: 0.1), const Color(0xFFEF4444).withValues(alpha: 0.25), _animController.value),
+                color: Color.lerp(
+                    const Color(0xFFEF4444).withValues(alpha: 0.1),
+                    const Color(0xFFEF4444).withValues(alpha: 0.25),
+                    _animController.value),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    width: 8, height: 8,
+                    width: 8,
+                    height: 8,
                     decoration: BoxDecoration(
                       color: const Color(0xFFEF4444),
                       shape: BoxShape.circle,
-                      boxShadow: [BoxShadow(color: const Color(0xFFEF4444).withValues(alpha: 0.5 * _animController.value), blurRadius: 6)],
+                      boxShadow: [
+                        BoxShadow(
+                            color: const Color(0xFFEF4444)
+                                .withValues(alpha: 0.5 * _animController.value),
+                            blurRadius: 6)
+                      ],
                     ),
                   ),
                   const SizedBox(width: 6),
-                  Text('${alerts.length} Active', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFFEF4444))),
+                  Text('${alerts.length} Active',
+                      style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFEF4444))),
                 ],
               ),
             ),
@@ -183,33 +220,51 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
             ...alerts.map((alert) => _buildAlertCard(alert)),
 
             const SizedBox(height: 24),
-            Text('Your Response History', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.5))),
+            Text('Your Response History',
+                style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white.withValues(alpha: 0.5))),
             const SizedBox(height: 12),
 
             // Past responses
             ...pastResponses.map((r) => Card(
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                leading: Container(
-                  width: 40, height: 40,
-                  decoration: BoxDecoration(
-                    color: r['status'] == 'Donated'
-                        ? const Color(0xFF10B981).withValues(alpha: 0.12)
-                        : const Color(0xFF64748B).withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(10),
+                  margin: const EdgeInsets.only(bottom: 8),
+                  child: ListTile(
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: r['status'] == 'Donated'
+                            ? const Color(0xFF10B981).withValues(alpha: 0.12)
+                            : const Color(0xFF64748B).withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(
+                        r['status'] == 'Donated'
+                            ? Icons.check_circle_rounded
+                            : Icons.cancel_rounded,
+                        color: r['status'] == 'Donated'
+                            ? const Color(0xFF10B981)
+                            : const Color(0xFF64748B),
+                      ),
+                    ),
+                    title: Text(r['hospital'],
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w600)),
+                    subtitle: Text(
+                        '${r['date']} • ${r['group']} • ${r['status']}',
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.white.withValues(alpha: 0.4))),
+                    trailing: r['tokens'] > 0
+                        ? Text('+${r['tokens']}🪙',
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFFF59E0B)))
+                        : null,
                   ),
-                  child: Icon(
-                    r['status'] == 'Donated' ? Icons.check_circle_rounded : Icons.cancel_rounded,
-                    color: r['status'] == 'Donated' ? const Color(0xFF10B981) : const Color(0xFF64748B),
-                  ),
-                ),
-                title: Text(r['hospital'], style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-                subtitle: Text('${r['date']} • ${r['group']} • ${r['status']}', style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.4))),
-                trailing: r['tokens'] > 0
-                    ? Text('+${r['tokens']}🪙', style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFFF59E0B)))
-                    : null,
-              ),
-            )),
+                )),
           ],
         ),
       ),
@@ -226,13 +281,22 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: isCritical
-                ? [const Color(0xFFEF4444).withValues(alpha: 0.12), const Color(0xFF780000).withValues(alpha: 0.15)]
-                : [const Color(0xFFF59E0B).withValues(alpha: 0.08), const Color(0xFFF59E0B).withValues(alpha: 0.04)],
+                ? [
+                    const Color(0xFFEF4444).withValues(alpha: 0.12),
+                    const Color(0xFF780000).withValues(alpha: 0.15)
+                  ]
+                : [
+                    const Color(0xFFF59E0B).withValues(alpha: 0.08),
+                    const Color(0xFFF59E0B).withValues(alpha: 0.04)
+                  ],
           ),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isCritical
-                ? Color.lerp(const Color(0xFFEF4444).withValues(alpha: 0.2), const Color(0xFFEF4444).withValues(alpha: 0.5), _animController.value)!
+                ? Color.lerp(
+                    const Color(0xFFEF4444).withValues(alpha: 0.2),
+                    const Color(0xFFEF4444).withValues(alpha: 0.5),
+                    _animController.value)!
                 : const Color(0xFFF59E0B).withValues(alpha: 0.2),
           ),
         ),
@@ -244,8 +308,12 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
             Row(
               children: [
                 Icon(
-                  isCritical ? Icons.emergency_rounded : Icons.warning_amber_rounded,
-                  color: isCritical ? const Color(0xFFEF4444) : const Color(0xFFF59E0B),
+                  isCritical
+                      ? Icons.emergency_rounded
+                      : Icons.warning_amber_rounded,
+                  color: isCritical
+                      ? const Color(0xFFEF4444)
+                      : const Color(0xFFF59E0B),
                   size: 28,
                 ),
                 const SizedBox(width: 10),
@@ -253,22 +321,33 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(alert['hospital'], style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-                      Text('${alert['distance']} • ETA ${alert['eta']}', style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.5))),
+                      Text(alert['hospital'],
+                          style: const TextStyle(
+                              fontSize: 16, fontWeight: FontWeight.w800)),
+                      Text('${alert['distance']} • ETA ${alert['eta']}',
+                          style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.white.withValues(alpha: 0.5))),
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: isCritical ? const Color(0xFFEF4444).withValues(alpha: 0.15) : const Color(0xFFF59E0B).withValues(alpha: 0.15),
+                    color: isCritical
+                        ? const Color(0xFFEF4444).withValues(alpha: 0.15)
+                        : const Color(0xFFF59E0B).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     alert['bloodGroup'],
                     style: TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w900,
-                      color: isCritical ? const Color(0xFFEF4444) : const Color(0xFFF59E0B),
+                      fontSize: 18,
+                      fontWeight: FontWeight.w900,
+                      color: isCritical
+                          ? const Color(0xFFEF4444)
+                          : const Color(0xFFF59E0B),
                     ),
                   ),
                 ),
@@ -285,16 +364,21 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
                     children: [
                       Text(
                         '${alert['accepted']} / ${alert['target']} donors accepted',
-                        style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.5)),
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.white.withValues(alpha: 0.5)),
                       ),
                       const SizedBox(height: 6),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(4),
                         child: LinearProgressIndicator(
-                          value: (alert['accepted'] as int) / (alert['target'] as int),
+                          value: (alert['accepted'] as int) /
+                              (alert['target'] as int),
                           backgroundColor: Colors.white.withValues(alpha: 0.06),
                           valueColor: AlwaysStoppedAnimation<Color>(
-                            isCritical ? const Color(0xFFEF4444) : const Color(0xFFF59E0B),
+                            isCritical
+                                ? const Color(0xFFEF4444)
+                                : const Color(0xFFF59E0B),
                           ),
                           minHeight: 6,
                         ),
@@ -303,7 +387,10 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
                   ),
                 ),
                 const SizedBox(width: 16),
-                Text(alert['time'], style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.3))),
+                Text(alert['time'],
+                    style: TextStyle(
+                        fontSize: 11,
+                        color: Colors.white.withValues(alpha: 0.3))),
               ],
             ),
             const SizedBox(height: 14),
@@ -312,16 +399,24 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
             Row(
               children: [
                 ...(alert['channels'] as List).map((ch) => Container(
-                  margin: const EdgeInsets.only(right: 6),
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(ch, style: TextStyle(fontSize: 10, color: Colors.white.withValues(alpha: 0.5))),
-                )),
+                      margin: const EdgeInsets.only(right: 6),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(ch,
+                          style: TextStyle(
+                              fontSize: 10,
+                              color: Colors.white.withValues(alpha: 0.5))),
+                    )),
                 const Spacer(),
-                Text('3x Rakt-Tokens', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFFF59E0B).withValues(alpha: 0.7))),
+                Text('3x Rakt-Tokens',
+                    style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFFF59E0B).withValues(alpha: 0.7))),
               ],
             ),
             const SizedBox(height: 14),
@@ -331,31 +426,43 @@ class _EmergencyScreenState extends State<EmergencyScreen> with SingleTickerProv
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: _isLoading ? null : () => _respondToAlert(alert['id'], 'DECLINE'),
+                    onPressed: _isLoading
+                        ? null
+                        : () => _respondToAlert(alert['id'], 'DECLINE'),
                     style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      side: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.1)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
                     ),
-                    child: const Text('Decline', style: TextStyle(color: Colors.white54)),
+                    child: const Text('Decline',
+                        style: TextStyle(color: Colors.white54)),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   flex: 2,
                   child: ElevatedButton.icon(
-                    onPressed: _isLoading ? null : () => _respondToAlert(alert['id'], 'ACCEPT'),
-                    icon: _isLoading 
+                    onPressed: _isLoading
+                        ? null
+                        : () => _respondToAlert(alert['id'], 'ACCEPT'),
+                    icon: _isLoading
                         ? const SizedBox(
-                            width: 18, 
-                            height: 18, 
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2)
-                          )
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                                color: Colors.white, strokeWidth: 2))
                         : const Icon(Icons.navigation_rounded, size: 18),
-                    label: Text(_isLoading ? 'Processing...' : 'Accept & Navigate', style: const TextStyle(fontWeight: FontWeight.w700)),
+                    label: Text(
+                        _isLoading ? 'Processing...' : 'Accept & Navigate',
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: isCritical ? const Color(0xFFEF4444) : const Color(0xFFF59E0B),
+                      backgroundColor: isCritical
+                          ? const Color(0xFFEF4444)
+                          : const Color(0xFFF59E0B),
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                   ),

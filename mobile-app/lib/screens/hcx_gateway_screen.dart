@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// ═══════════════════════════════════════════════════════════════════════════════
 /// RAKT-CONNECT MOBILE — HCX GATEWAY SCREEN
@@ -25,7 +25,8 @@ class HCXGatewayScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.4)),
+              border: Border.all(
+                  color: const Color(0xFFF59E0B).withValues(alpha: 0.4)),
             ),
             child: const Center(
               child: Text(
@@ -53,16 +54,21 @@ class HCXGatewayScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: const Color(0xFFF59E0B).withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.3)),
+                border: Border.all(
+                    color: const Color(0xFFF59E0B).withValues(alpha: 0.3)),
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.science_outlined, size: 16, color: Color(0xFFF59E0B)),
+                  Icon(Icons.science_outlined,
+                      size: 16, color: Color(0xFFF59E0B)),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'SIMULATION MODE: Claims follow HL7 FHIR R4 schema. Live NHCX/IRDAI clearinghouse connection planned.',
-                      style: TextStyle(fontSize: 11, color: Color(0xFFF59E0B), fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFFF59E0B),
+                          fontWeight: FontWeight.w600),
                     ),
                   ),
                 ],
@@ -102,7 +108,8 @@ class HCXGatewayScreen extends StatelessWidget {
             const Color(0xFF10B981).withValues(alpha: 0.05),
           ],
         ),
-        border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
+        border:
+            Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
       ),
       padding: const EdgeInsets.all(16),
       child: Row(
@@ -347,8 +354,20 @@ class HCXGatewayScreen extends StatelessWidget {
 
   Widget _buildPastClaims() {
     final claims = [
-      {'id': 'CLM-B8G3M200', 'amount': '₹12,000', 'status': 'SETTLED', 'method': 'UPI Health', 'date': '12 Mar'},
-      {'id': 'CLM-C2H4N300', 'amount': '₹6,200', 'status': 'SETTLED', 'method': 'PM-JAY', 'date': '28 Jan'},
+      {
+        'id': 'CLM-B8G3M200',
+        'amount': '₹12,000',
+        'status': 'SETTLED',
+        'method': 'UPI Health',
+        'date': '12 Mar'
+      },
+      {
+        'id': 'CLM-C2H4N300',
+        'amount': '₹6,200',
+        'status': 'SETTLED',
+        'method': 'PM-JAY',
+        'date': '28 Jan'
+      },
     ];
 
     return Container(
@@ -423,7 +442,8 @@ class HCXGatewayScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF3B82F6).withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFF3B82F6).withValues(alpha: 0.15)),
+        border:
+            Border.all(color: const Color(0xFF3B82F6).withValues(alpha: 0.15)),
       ),
       child: const Row(
         children: [

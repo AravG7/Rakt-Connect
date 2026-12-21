@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/auth_service.dart';
 import '../services/api_config.dart';
 
@@ -23,7 +23,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           children: [
             Icon(Icons.dns_rounded, color: Color(0xFF3B82F6), size: 22),
             SizedBox(width: 8),
-            Text('API Gateway Address', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+            Text('API Gateway Address',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold)),
           ],
         ),
         content: Column(
@@ -37,11 +41,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: 12),
             TextField(
               controller: controller,
-              style: const TextStyle(color: Colors.white, fontSize: 13, fontFamily: 'monospace'),
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 13, fontFamily: 'monospace'),
               decoration: InputDecoration(
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.05),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                 hintText: 'http://10.0.2.2:3001',
                 hintStyle: const TextStyle(color: Color(0xFF4B5563)),
               ),
@@ -52,15 +58,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
               runSpacing: 6,
               children: [
                 ActionChip(
-                  label: const Text('Android (10.0.2.2:3001)', style: TextStyle(fontSize: 10)),
+                  label: const Text('Android (10.0.2.2:3001)',
+                      style: TextStyle(fontSize: 10)),
                   onPressed: () => controller.text = 'http://10.0.2.2:3001',
                 ),
                 ActionChip(
-                  label: const Text('Localhost (3001)', style: TextStyle(fontSize: 10)),
+                  label: const Text('Localhost (3001)',
+                      style: TextStyle(fontSize: 10)),
                   onPressed: () => controller.text = 'http://localhost:3001',
                 ),
                 ActionChip(
-                  label: const Text('LAN Wi-Fi (192.168.1.50)', style: TextStyle(fontSize: 10)),
+                  label: const Text('LAN Wi-Fi (192.168.1.50)',
+                      style: TextStyle(fontSize: 10)),
                   onPressed: () => controller.text = 'http://192.168.1.50:3001',
                 ),
               ],
@@ -75,12 +84,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 child: const Row(
                   children: [
-                    Icon(Icons.warning_amber_rounded, size: 14, color: Color(0xFFF59E0B)),
+                    Icon(Icons.warning_amber_rounded,
+                        size: 14, color: Color(0xFFF59E0B)),
                     SizedBox(width: 6),
                     Expanded(
                       child: Text(
                         'Using HTTP. Production deployments must use HTTPS.',
-                        style: TextStyle(color: Color(0xFFF59E0B), fontSize: 10),
+                        style:
+                            TextStyle(color: Color(0xFFF59E0B), fontSize: 10),
                       ),
                     ),
                   ],
@@ -91,7 +102,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+            child:
+                const Text('Cancel', style: TextStyle(color: Colors.white54)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -103,7 +115,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Navigator.pop(ctx);
               setState(() {});
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('API Gateway set to: ${ApiConfig.baseUrl}')),
+                SnackBar(
+                    content: Text('API Gateway set to: ${ApiConfig.baseUrl}')),
               );
             },
             child: const Text('Save URL'),
@@ -125,7 +138,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           children: [
             Icon(Icons.badge_rounded, color: Color(0xFF10B981), size: 22),
             SizedBox(width: 8),
-            Text('Sign In Session', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+            Text('Sign In Session',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold)),
           ],
         ),
         content: Column(
@@ -142,22 +159,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
               style: const TextStyle(color: Colors.white, fontSize: 13),
               decoration: InputDecoration(
                 labelText: 'Donor Name',
-                labelStyle: const TextStyle(color: Color(0xFF9CA3AF), fontSize: 12),
+                labelStyle:
+                    const TextStyle(color: Color(0xFF9CA3AF), fontSize: 12),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.05),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
               ),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: didController,
-              style: const TextStyle(color: Colors.white, fontSize: 13, fontFamily: 'monospace'),
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 13, fontFamily: 'monospace'),
               decoration: InputDecoration(
                 labelText: 'Donor DID',
-                labelStyle: const TextStyle(color: Color(0xFF9CA3AF), fontSize: 12),
+                labelStyle:
+                    const TextStyle(color: Color(0xFF9CA3AF), fontSize: 12),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.05),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
               ),
             ),
           ],
@@ -165,7 +187,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+            child:
+                const Text('Cancel', style: TextStyle(color: Colors.white54)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -183,7 +206,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               if (mounted) {
                 setState(() {});
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Signed in as ${_auth.userName} (${_auth.donorDid})')),
+                  SnackBar(
+                      content: Text(
+                          'Signed in as ${_auth.userName} (${_auth.donorDid})')),
                 );
               }
             },
@@ -227,21 +252,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Row(
                 children: [
                   Icon(
-                    _auth.isAuthenticated ? Icons.cloud_done_rounded : Icons.cloud_queue_rounded,
+                    _auth.isAuthenticated
+                        ? Icons.cloud_done_rounded
+                        : Icons.cloud_queue_rounded,
                     size: 16,
-                    color: _auth.isAuthenticated ? const Color(0xFF10B981) : const Color(0xFF9CA3AF),
+                    color: _auth.isAuthenticated
+                        ? const Color(0xFF10B981)
+                        : const Color(0xFF9CA3AF),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'API Gateway: ${ApiConfig.baseUrl}',
-                      style: const TextStyle(fontSize: 11, fontFamily: 'monospace', color: Color(0xFF9CA3AF)),
+                      style: const TextStyle(
+                          fontSize: 11,
+                          fontFamily: 'monospace',
+                          color: Color(0xFF9CA3AF)),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   InkWell(
                     onTap: _showApiConfigDialog,
-                    child: const Text('Edit', style: TextStyle(fontSize: 11, color: Color(0xFF3B82F6), fontWeight: FontWeight.w600)),
+                    child: const Text('Edit',
+                        style: TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF3B82F6),
+                            fontWeight: FontWeight.w600)),
                   ),
                 ],
               ),
@@ -257,28 +293,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Stack(
                       children: [
                         Container(
-                          width: 80, height: 80,
+                          width: 80,
+                          height: 80,
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(colors: [Color(0xFFD90429), Color(0xFF780000)]),
+                            gradient: const LinearGradient(
+                                colors: [Color(0xFFD90429), Color(0xFF780000)]),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Center(
                             child: Text(
-                              _auth.userName.isNotEmpty ? _auth.userName.substring(0, 2).toUpperCase() : 'RK',
-                              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: Colors.white),
+                              _auth.userName.isNotEmpty
+                                  ? _auth.userName.substring(0, 2).toUpperCase()
+                                  : 'RK',
+                              style: const TextStyle(
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w900,
+                                  color: Colors.white),
                             ),
                           ),
                         ),
                         Positioned(
-                          bottom: -2, right: -2,
+                          bottom: -2,
+                          right: -2,
                           child: Container(
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
                               color: const Color(0xFF10B981),
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: const Color(0xFF0A0E1A), width: 2),
+                              border: Border.all(
+                                  color: const Color(0xFF0A0E1A), width: 2),
                             ),
-                            child: const Icon(Icons.verified_rounded, size: 14, color: Colors.white),
+                            child: const Icon(Icons.verified_rounded,
+                                size: 14, color: Colors.white),
                           ),
                         ),
                       ],
@@ -286,18 +332,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     const SizedBox(height: 14),
                     Text(
                       _auth.userName.isNotEmpty ? _auth.userName : 'Rajesh K.',
-                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                      style: const TextStyle(
+                          fontSize: 22, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 4),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
                         color: const Color(0xFFD90429).withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        _auth.donorDid.isNotEmpty ? _auth.donorDid : 'did:rakt:7a92bf01',
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, fontFamily: 'monospace', color: Color(0xFFD90429)),
+                        _auth.donorDid.isNotEmpty
+                            ? _auth.donorDid
+                            : 'did:rakt:7a92bf01',
+                        style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: 'monospace',
+                            color: Color(0xFFD90429)),
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -305,13 +359,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _profileStat('O-', 'Blood Group', const Color(0xFFEF4444)),
+                        _profileStat(
+                            'O-', 'Blood Group', const Color(0xFFEF4444)),
                         _divider(),
                         _profileStat('8', 'Donations', const Color(0xFF10B981)),
                         _divider(),
                         _profileStat('Golden', 'Tier', const Color(0xFFF59E0B)),
                         _divider(),
-                        _profileStat('2,400', 'Tokens', const Color(0xFF3B82F6)),
+                        _profileStat(
+                            '2,400', 'Tokens', const Color(0xFF3B82F6)),
                       ],
                     ),
                   ],
@@ -327,12 +383,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Linked Identities', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                    const Text('Linked Identities',
+                        style: TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 14),
-                    _linkedId(Icons.badge_rounded, 'ABHA ID', '91-XXXX-XXXX-4821', true, const Color(0xFF10B981)),
-                    _linkedId(Icons.fingerprint_rounded, 'Aadhaar (Hashed)', 'SHA-256 stored on-chain', true, const Color(0xFF3B82F6)),
-                    _linkedId(Icons.account_balance_rounded, 'PAN (80G)', '§65B Certificate generated (ITD filing prototype)', true, const Color(0xFFF59E0B)),
-                    _linkedId(Icons.health_and_safety_rounded, 'Insurance (NHCX)', 'Sandbox specification simulator', false, const Color(0xFF64748B)),
+                    _linkedId(Icons.badge_rounded, 'ABHA ID',
+                        '91-XXXX-XXXX-4821', true, const Color(0xFF10B981)),
+                    _linkedId(
+                        Icons.fingerprint_rounded,
+                        'Aadhaar (Hashed)',
+                        'SHA-256 stored on-chain',
+                        true,
+                        const Color(0xFF3B82F6)),
+                    _linkedId(
+                        Icons.account_balance_rounded,
+                        'PAN (80G)',
+                        '§65B Certificate generated (ITD filing prototype)',
+                        true,
+                        const Color(0xFFF59E0B)),
+                    _linkedId(
+                        Icons.health_and_safety_rounded,
+                        'Insurance (NHCX)',
+                        'Sandbox specification simulator',
+                        false,
+                        const Color(0xFF64748B)),
                   ],
                 ),
               ),
@@ -348,23 +422,34 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     Row(
                       children: [
-                        const Text('Privacy & Consent', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                        const Text('Privacy & Consent',
+                            style: TextStyle(
+                                fontSize: 14, fontWeight: FontWeight.w700)),
                         const Spacer(),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF10B981).withValues(alpha: 0.12),
+                            color:
+                                const Color(0xFF10B981).withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: const Text('DPDP Act 2023', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF10B981))),
+                          child: const Text('DPDP Act 2023',
+                              style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF10B981))),
                         ),
                       ],
                     ),
                     const SizedBox(height: 14),
                     _consentToggle('Share donation data with hospitals', true),
                     _consentToggle('Emergency broadcast notifications', true),
-                    _consentToggle('80G tax certificate generation (ITD e-filing prototype)', true),
-                    _consentToggle('Share with insurance (NHCX sandbox)', false),
+                    _consentToggle(
+                        '80G tax certificate generation (ITD e-filing prototype)',
+                        true),
+                    _consentToggle(
+                        'Share with insurance (NHCX sandbox)', false),
                     _consentToggle('Allow anonymized research use', true),
                     const SizedBox(height: 12),
                     Container(
@@ -375,12 +460,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.shield_rounded, size: 18, color: Color(0xFF10B981)),
+                          const Icon(Icons.shield_rounded,
+                              size: 18, color: Color(0xFF10B981)),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
                               'Zero PII stored on blockchain. Only hashed references. Full DPDP Act 2023 compliance.',
-                              style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.4), height: 1.4),
+                              style: TextStyle(
+                                  fontSize: 11,
+                                  color: Colors.white.withValues(alpha: 0.4),
+                                  height: 1.4),
                             ),
                           ),
                         ],
@@ -399,13 +488,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Your Benefits', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                    const Text('Your Benefits',
+                        style: TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 14),
-                    _benefitTile(Icons.local_hospital_rounded, 'OPD Priority Access', 'Skip queue at 200+ hospitals', true),
-                    _benefitTile(Icons.health_and_safety_rounded, 'Health Checkup', 'Free annual screening', true),
-                    _benefitTile(Icons.receipt_long_rounded, '80G Tax Deduction', '§65B Certificate generated (Direct ITD e-filing planned)', true),
-                    _benefitTile(Icons.shield_outlined, 'Insurance Discount', '5% premium reduction', false),
-                    _benefitTile(Icons.diamond_rounded, 'Diamond Lounge', 'Reach 5,000 tokens to unlock', false),
+                    _benefitTile(
+                        Icons.local_hospital_rounded,
+                        'OPD Priority Access',
+                        'Skip queue at 200+ hospitals',
+                        true),
+                    _benefitTile(Icons.health_and_safety_rounded,
+                        'Health Checkup', 'Free annual screening', true),
+                    _benefitTile(
+                        Icons.receipt_long_rounded,
+                        '80G Tax Deduction',
+                        '§65B Certificate generated (Direct ITD e-filing planned)',
+                        true),
+                    _benefitTile(Icons.shield_outlined, 'Insurance Discount',
+                        '5% premium reduction', false),
+                    _benefitTile(Icons.diamond_rounded, 'Diamond Lounge',
+                        'Reach 5,000 tokens to unlock', false),
                   ],
                 ),
               ),
@@ -430,7 +532,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Colors.white54,
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Exporting DPDP Article 6 encrypted data package...')),
+                        const SnackBar(
+                            content: Text(
+                                'Exporting DPDP Article 6 encrypted data package...')),
                       );
                     },
                   ),
@@ -441,7 +545,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     const Color(0xFFEF4444),
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Erasure request submitted per DPDP Article 12.')),
+                        const SnackBar(
+                            content: Text(
+                                'Erasure request submitted per DPDP Article 12.')),
                       );
                     },
                   ),
@@ -455,7 +561,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         _auth.logout();
                         setState(() {});
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Logged out. Session cleared.')),
+                          const SnackBar(
+                              content: Text('Logged out. Session cleared.')),
                         );
                       },
                     )
@@ -480,24 +587,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _profileStat(String value, String label, Color color) {
     return Column(
       children: [
-        Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: color)),
+        Text(value,
+            style: TextStyle(
+                fontSize: 18, fontWeight: FontWeight.w800, color: color)),
         const SizedBox(height: 2),
-        Text(label, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.4))),
+        Text(label,
+            style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w600,
+                color: Colors.white.withValues(alpha: 0.4))),
       ],
     );
   }
 
   Widget _divider() {
-    return Container(width: 1, height: 30, color: Colors.white.withValues(alpha: 0.06));
+    return Container(
+        width: 1, height: 30, color: Colors.white.withValues(alpha: 0.06));
   }
 
-  Widget _linkedId(IconData icon, String service, String detail, bool linked, Color color) {
+  Widget _linkedId(
+      IconData icon, String service, String detail, bool linked, Color color) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
           Container(
-            width: 36, height: 36,
+            width: 36,
+            height: 36,
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
@@ -509,13 +625,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(service, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-                Text(detail, style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.4))),
+                Text(service,
+                    style: const TextStyle(
+                        fontSize: 13, fontWeight: FontWeight.w600)),
+                Text(detail,
+                    style: TextStyle(
+                        fontSize: 11,
+                        color: Colors.white.withValues(alpha: 0.4))),
               ],
             ),
           ),
           Icon(
-            linked ? Icons.check_circle_rounded : Icons.add_circle_outline_rounded,
+            linked
+                ? Icons.check_circle_rounded
+                : Icons.add_circle_outline_rounded,
             size: 20,
             color: linked ? const Color(0xFF10B981) : const Color(0xFF64748B),
           ),
@@ -529,7 +652,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.7)))),
+          Expanded(
+              child: Text(label,
+                  style: TextStyle(
+                      fontSize: 13,
+                      color: Colors.white.withValues(alpha: 0.7)))),
           Switch(
             value: value,
             onChanged: (_) {},
@@ -541,46 +668,70 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _benefitTile(IconData icon, String title, String subtitle, bool unlocked) {
+  Widget _benefitTile(
+      IconData icon, String title, String subtitle, bool unlocked) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
           Container(
-            width: 36, height: 36,
+            width: 36,
+            height: 36,
             decoration: BoxDecoration(
               color: unlocked
                   ? const Color(0xFFF59E0B).withValues(alpha: 0.12)
                   : Colors.white.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(icon, size: 18, color: unlocked ? const Color(0xFFF59E0B) : const Color(0xFF64748B)),
+            child: Icon(icon,
+                size: 18,
+                color: unlocked
+                    ? const Color(0xFFF59E0B)
+                    : const Color(0xFF64748B)),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: unlocked ? Colors.white : const Color(0xFF64748B))),
-                Text(subtitle, style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: unlocked ? 0.4 : 0.2))),
+                Text(title,
+                    style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color:
+                            unlocked ? Colors.white : const Color(0xFF64748B))),
+                Text(subtitle,
+                    style: TextStyle(
+                        fontSize: 11,
+                        color: Colors.white
+                            .withValues(alpha: unlocked ? 0.4 : 0.2))),
               ],
             ),
           ),
-          if (unlocked) const Icon(Icons.check_circle_rounded, size: 18, color: Color(0xFF10B981))
-          else Icon(Icons.lock_rounded, size: 16, color: Colors.white.withValues(alpha: 0.2)),
+          if (unlocked)
+            const Icon(Icons.check_circle_rounded,
+                size: 18, color: Color(0xFF10B981))
+          else
+            Icon(Icons.lock_rounded,
+                size: 16, color: Colors.white.withValues(alpha: 0.2)),
         ],
       ),
     );
   }
 
-  Widget _menuItem(IconData icon, String label, String detail, Color color, {VoidCallback? onTap}) {
+  Widget _menuItem(IconData icon, String label, String detail, Color color,
+      {VoidCallback? onTap}) {
     return ListTile(
       leading: Icon(icon, color: color, size: 22),
       title: Text(label, style: TextStyle(fontSize: 14, color: color)),
-      subtitle: detail.isNotEmpty ? Text(detail, style: TextStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.3))) : null,
-      trailing: Icon(Icons.chevron_right_rounded, color: Colors.white.withValues(alpha: 0.2)),
+      subtitle: detail.isNotEmpty
+          ? Text(detail,
+              style: TextStyle(
+                  fontSize: 11, color: Colors.white.withValues(alpha: 0.3)))
+          : null,
+      trailing: Icon(Icons.chevron_right_rounded,
+          color: Colors.white.withValues(alpha: 0.2)),
       onTap: onTap,
     );
   }
 }
-

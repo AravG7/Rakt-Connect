@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// ═══════════════════════════════════════════════════════════════════════════════
 /// RAKT-CONNECT MOBILE — DISASTER MODE SCREEN
@@ -54,10 +54,8 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Color.lerp(
-                              const Color(0xFF991B1B),
-                              const Color(0xFFDC2626),
-                              _alertController.value)!,
+                          Color.lerp(const Color(0xFF991B1B),
+                              const Color(0xFFDC2626), _alertController.value)!,
                           const Color(0xFF0A0A0F),
                         ],
                       ),
@@ -67,8 +65,7 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           const SizedBox(height: 40),
-                          const Text('⚠️',
-                              style: TextStyle(fontSize: 48)),
+                          const Text('⚠️', style: TextStyle(fontSize: 48)),
                           const SizedBox(height: 8),
                           const Text('BLACK SWAN PROTOCOL',
                               style: TextStyle(
@@ -147,7 +144,8 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
             const Color(0xFFDC2626).withValues(alpha: 0.04),
           ],
         ),
-        border: Border.all(color: const Color(0xFFDC2626).withValues(alpha: 0.3)),
+        border:
+            Border.all(color: const Color(0xFFDC2626).withValues(alpha: 0.3)),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -210,7 +208,8 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: const Color(0xFFF59E0B).withValues(alpha: 0.08),
-        border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.25)),
+        border:
+            Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.25)),
       ),
       padding: const EdgeInsets.all(16),
       child: Row(
@@ -240,10 +239,30 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
 
   Widget _buildPolicyOverrides() {
     final overrides = [
-      {'name': '90-Day Gap Bypass', 'status': 'ON', 'critical': true, 'desc': 'O- universal donors'},
-      {'name': 'Batch Release', 'status': 'ON', 'critical': true, 'desc': 'No individual cross-match'},
-      {'name': 'Cold Chain Relaxation', 'status': 'OFF', 'critical': false, 'desc': 'Safety-critical'},
-      {'name': 'Walk-in Donors', 'status': 'ON', 'critical': false, 'desc': 'No pre-registration'},
+      {
+        'name': '90-Day Gap Bypass',
+        'status': 'ON',
+        'critical': true,
+        'desc': 'O- universal donors'
+      },
+      {
+        'name': 'Batch Release',
+        'status': 'ON',
+        'critical': true,
+        'desc': 'No individual cross-match'
+      },
+      {
+        'name': 'Cold Chain Relaxation',
+        'status': 'OFF',
+        'critical': false,
+        'desc': 'Safety-critical'
+      },
+      {
+        'name': 'Walk-in Donors',
+        'status': 'ON',
+        'critical': false,
+        'desc': 'No pre-registration'
+      },
     ];
 
     return Container(
@@ -330,7 +349,8 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
             const Color(0xFFDC2626).withValues(alpha: 0.05),
           ],
         ),
-        border: Border.all(color: const Color(0xFFDC2626).withValues(alpha: 0.3)),
+        border:
+            Border.all(color: const Color(0xFFDC2626).withValues(alpha: 0.3)),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -350,9 +370,11 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
               Expanded(
                 child: ElevatedButton.icon(
                   onPressed: () {},
-                  icon: const Icon(Icons.volunteer_activism, color: Colors.white),
+                  icon:
+                      const Icon(Icons.volunteer_activism, color: Colors.white),
                   label: const Text('Respond Now',
-                      style: TextStyle(fontWeight: FontWeight.w800, color: Colors.white)),
+                      style: TextStyle(
+                          fontWeight: FontWeight.w800, color: Colors.white)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFDC2626),
                     padding: const EdgeInsets.symmetric(vertical: 14),
@@ -366,7 +388,8 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
                 onPressed: () {},
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: Color(0xFF4B5563)),
-                  padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
                 ),
@@ -377,7 +400,10 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
           ),
           const SizedBox(height: 8),
           const Text('Tokens: 3x multiplier during disasters (900 RKT)',
-              style: TextStyle(fontSize: 11, color: Color(0xFF10B981), fontWeight: FontWeight.w600)),
+              style: TextStyle(
+                  fontSize: 11,
+                  color: Color(0xFF10B981),
+                  fontWeight: FontWeight.w600)),
         ],
       ),
     );
@@ -385,9 +411,27 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
 
   Widget _buildBatchReleases() {
     final batches = [
-      {'id': 'BATCH-A4F2', 'units': 24, 'dest': 'Civil Hospital Rajkot', 'time': '14:22', 'status': 'DELIVERED'},
-      {'id': 'BATCH-B7M1', 'units': 18, 'dest': 'Wockhardt Emergency', 'time': '15:48', 'status': 'IN_TRANSIT'},
-      {'id': 'BATCH-C2H4', 'units': 42, 'dest': 'AIIMS Rajkot (Field)', 'time': '16:30', 'status': 'PENDING'},
+      {
+        'id': 'BATCH-A4F2',
+        'units': 24,
+        'dest': 'Civil Hospital Rajkot',
+        'time': '14:22',
+        'status': 'DELIVERED'
+      },
+      {
+        'id': 'BATCH-B7M1',
+        'units': 18,
+        'dest': 'Wockhardt Emergency',
+        'time': '15:48',
+        'status': 'IN_TRANSIT'
+      },
+      {
+        'id': 'BATCH-C2H4',
+        'units': 42,
+        'dest': 'AIIMS Rajkot (Field)',
+        'time': '16:30',
+        'status': 'PENDING'
+      },
     ];
 
     return Container(
@@ -457,8 +501,7 @@ class _DisasterModeScreenState extends State<DisasterModeScreen>
                             .withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: Text(
-                          (b['status'] as String).replaceAll('_', ' '),
+                      child: Text((b['status'] as String).replaceAll('_', ' '),
                           style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/emergency_screen.dart';
@@ -72,7 +72,8 @@ class RaktConnectApp extends StatelessWidget {
           unselectedItemColor: Color(0xFF64748B),
           type: BottomNavigationBarType.fixed,
           showUnselectedLabels: true,
-          selectedLabelStyle: TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+          selectedLabelStyle:
+              TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
           unselectedLabelStyle: TextStyle(fontSize: 11),
         ),
       ),
@@ -110,17 +111,23 @@ class _MainNavigationState extends State<MainNavigation> {
       body: IndexedStack(index: _currentIndex, children: _screens),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: Colors.white.withValues(alpha: 0.06))),
+          border: Border(
+              top: BorderSide(color: Colors.white.withValues(alpha: 0.06))),
         ),
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
           onTap: (index) => setState(() => _currentIndex = index),
           items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.dashboard_rounded), label: 'Home'),
-            BottomNavigationBarItem(icon: Icon(Icons.emergency_rounded), label: 'Emergency'),
-            BottomNavigationBarItem(icon: Icon(Icons.qr_code_scanner_rounded), label: 'Scan'),
-            BottomNavigationBarItem(icon: Icon(Icons.history_rounded), label: 'History'),
-            BottomNavigationBarItem(icon: Icon(Icons.person_rounded), label: 'Profile'),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.dashboard_rounded), label: 'Home'),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.emergency_rounded), label: 'Emergency'),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.qr_code_scanner_rounded), label: 'Scan'),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.history_rounded), label: 'History'),
+            BottomNavigationBarItem(
+                icon: Icon(Icons.person_rounded), label: 'Profile'),
           ],
         ),
       ),
