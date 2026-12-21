@@ -124,6 +124,67 @@ export default function EmergencyBroadcast() {
         </p>
       </div>
 
+      {/* Quick Demo Presets for Invigilator Presentation */}
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "10px",
+          alignItems: "center",
+          marginBottom: "18px",
+          padding: "10px 14px",
+          background: "rgba(255, 255, 255, 0.03)",
+          border: "1px solid var(--border-subtle)",
+          borderRadius: "10px",
+        }}
+      >
+        <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+          Quick Demo Presets:
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedGroup("O-");
+            setRadius(10);
+            setTargetDonors(5);
+            setBroadcastNotice("Preset loaded: Critical O- Trauma (10 km, 5 donors). Click Launch Broadcast to dispatch.");
+          }}
+          style={{
+            padding: "6px 12px",
+            borderRadius: "8px",
+            border: "1px solid rgba(230, 57, 70, 0.4)",
+            background: "rgba(230, 57, 70, 0.14)",
+            color: "#fca5a5",
+            fontSize: "12px",
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          ⚡ Critical O- Trauma (10 km)
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedGroup("AB-");
+            setRadius(25);
+            setTargetDonors(3);
+            setBroadcastNotice("Preset loaded: Rare AB- Request (25 km, 3 donors). Click Launch Broadcast to dispatch.");
+          }}
+          style={{
+            padding: "6px 12px",
+            borderRadius: "8px",
+            border: "1px solid rgba(59, 130, 246, 0.4)",
+            background: "rgba(59, 130, 246, 0.14)",
+            color: "#93c5fd",
+            fontSize: "12px",
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          🩸 Rare AB- Request (25 km)
+        </button>
+      </div>
+
       {broadcastNotice && (
         <div
           role="status"
